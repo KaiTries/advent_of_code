@@ -1,0 +1,19 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+*.nupkg
+TestResults/
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.DotSettings.user
+
+# macOS
+.DS_Store
+
+# Advent of Code puzzle inputs (not to be shared)
+input.txt
