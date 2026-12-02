@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- Repo uses SHA-256 git object format; SourceLink only supports SHA-1 hashes. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+</Project>
