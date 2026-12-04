@@ -62,3 +62,9 @@ static bool ApplyKey(int keyLength, string line)
     }
     return true;
 }
+
+// part 2 -> its actually just one barcode
+// make it a single line and try again
+
+var oneBigBarcode = input.Aggregate("", (a, c) => a + c);
+Console.WriteLine(InstructionsForLine(oneBigBarcode));
