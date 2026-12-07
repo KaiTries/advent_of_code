@@ -81,6 +81,32 @@ for (int depth = 0; depth < 3 && frontier.Count > 0; depth++)
 var total = seen.Sum(int.Parse);
 Console.WriteLine(total);
 
+// Part 2: Any number of button presses
+// But max is 4 digits
+// If a button would cause digit to go above 4 digits it does nothing!
+seen = new HashSet<string> { "0" };
+frontier = new List<string> { "0" };
+
+for (int depth = 0; frontier.Count > 0; depth++)
+{
+    var next = new List<string>();
+    foreach (var v in frontier)
+    {
+        foreach (var command in commands)
+        {
+            string r = command.Apply(v);
+            if (seen.Add(r))
+            {
+                next.Add(r);
+            }
+        }
+    }
+    frontier = next;
+}
+
+total = seen.Sum(int.Parse);
+Console.WriteLine(total);
+
 class Backspace(string value) : Command(value)
 {
     public override string Apply(string input)
@@ -113,6 +139,11 @@ class Multiply(string value) : Command(value)
         var mul_val = int.Parse(Value[1..]);
         var input_num = int.Parse(input);
         var result = input_num * mul_val;
+        // part 2 guard:
+        if (result > 9999)
+        {
+            return input;
+        }
 
         return result.ToString();
     }
@@ -126,6 +157,12 @@ class Append(string value) : Command(value)
         {
             return Value;
         }
+
+        // part 2 guard
+        if (input.Length == 4)
+        {
+            return input;
+        }
         return input + Value;
     }
 }
@@ -134,7 +171,12 @@ class Octal(string value) : Command(value)
 {
     public override string Apply(string input)
     {
-        return Convert.ToString(int.Parse(input), 8);
+        var result = Convert.ToString(int.Parse(input), 8);
+        if (result.Length > 4)
+        {
+            return input;
+        }
+        return result;
     }
 }
 
