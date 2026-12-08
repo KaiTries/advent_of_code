@@ -13,33 +13,38 @@ foreach (var line in input)
     var otherNums = split[1].Split(',');
     foreach (var num in otherNums)
     {
-        value.Add(int.Parse(num));
+        var parsedNum = int.Parse(num);
+        value.Add(parsedNum);
+        if (!NumsAndNeighbours.TryGetValue(parsedNum, out HashSet<int>? innerValue))
+        {
+            innerValue = [];
+            NumsAndNeighbours[parsedNum] = innerValue;
+        }
+        innerValue.Add(firstNum);
     }
 }
 
-var currCount = 4;
+var outerLayer = NumsAndNeighbours
+    .Where(static x => x.Value.Count < 4)
+    .Select(static x => x.Key)
+    .ToHashSet();
 while (NumsAndNeighbours.Keys.Count > 1)
 {
-    if (!NumsAndNeighbours.Any(x => x.Value.Count == currCount))
+    var tempSet = new HashSet<int>();
+    foreach (var key in outerLayer)
     {
-        currCount--;
-        continue;
-    }
-    var nodeWithMostNeighboursKey = NumsAndNeighbours.First(x => x.Value.Count == currCount).Key;
-    NumsAndNeighbours.Remove(nodeWithMostNeighboursKey);
-    var emptyNodes = new List<int>();
-    foreach (var e in NumsAndNeighbours)
-    {
-        e.Value.Remove(nodeWithMostNeighboursKey);
-        if (e.Value.Count == 0)
+        foreach (var n in NumsAndNeighbours[key])
         {
-            emptyNodes.Add(e.Key);
+            NumsAndNeighbours[n].Remove(key);
+            if (!outerLayer.Contains(n))
+            {
+                tempSet.Add(n);
+            }
         }
+        ;
+        NumsAndNeighbours.Remove(key);
     }
-    foreach (var d in emptyNodes)
-    {
-        NumsAndNeighbours.Remove(d);
-    }
+    outerLayer = tempSet;
 }
 
 foreach (var e in NumsAndNeighbours)
